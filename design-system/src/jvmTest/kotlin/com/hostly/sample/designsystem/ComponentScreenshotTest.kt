@@ -1,0 +1,219 @@
+package com.hostly.sample.designsystem
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.runComposeUiTest
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import com.hostly.sample.designsystem.components.Button
+import com.hostly.sample.designsystem.components.RowItem
+import com.hostly.sample.designsystem.components.RowTrailingAccessory
+import com.hostly.sample.designsystem.components.TextField
+import com.hostly.sample.designsystem.styles.ButtonSize
+import com.hostly.sample.designsystem.styles.ButtonType
+import com.hostly.sample.designsystem.theme.AppTheme
+import kotlin.test.Test
+
+/**
+ * Every component in its real variants. When a token changes, these show exactly what moved.
+ */
+@OptIn(ExperimentalTestApi::class)
+class ComponentScreenshotTest {
+  @Test
+  fun buttons() = runComposeUiTest {
+    setContent {
+      Gallery {
+        ButtonType.entries.forEach { type ->
+          Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            ButtonSize.entries.forEach { size ->
+              Button(
+                text = type.name,
+                onClick = {},
+                style = AppTheme.stylesheet.buttonStyle(type, size),
+              )
+            }
+            Button(
+              text = "Off",
+              onClick = {},
+              style = AppTheme.stylesheet.buttonStyle(type),
+              enabled = false,
+            )
+          }
+        }
+      }
+    }
+    assertScreenshot("buttons")
+  }
+
+  @Test
+  fun focusedButton() = runComposeUiTest {
+    setContent {
+      val focusRequester = remember {
+        FocusRequester()
+      }
+      Gallery {
+        Button(
+          text = "Focused",
+          onClick = {},
+          modifier = Modifier.focusRequester(focusRequester),
+          style = AppTheme.stylesheet.buttonStyle(ButtonType.Accent),
+        )
+      }
+      LaunchedEffect(Unit) {
+        focusRequester.requestFocus()
+      }
+    }
+    mainClock.advanceTimeBy(300)
+    assertScreenshot("button_focused")
+  }
+
+  @Test
+  fun rows() = runComposeUiTest {
+    setContent {
+      Gallery {
+        RowsContent()
+      }
+    }
+    assertScreenshot("rows")
+  }
+
+  @Test
+  fun rowsRightToLeft() = runComposeUiTest {
+    setContent {
+      CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+        Gallery {
+          RowsContent()
+        }
+      }
+    }
+    assertScreenshot("rows_rtl")
+  }
+
+  @Test
+  fun textFields() = runComposeUiTest {
+    setContent {
+      Gallery {
+        TextField(
+          value = "Taco night",
+          onValueChange = {},
+          label = "Event name",
+        )
+        TextField(
+          value = "A very long name that goes on",
+          onValueChange = {},
+          label = "Event name",
+          error = "Keep it under 20 characters",
+        )
+        TextField(
+          value = "Locked",
+          onValueChange = {},
+          label = "Event name",
+          enabled = false,
+        )
+      }
+    }
+    assertScreenshot("text_fields")
+  }
+
+  /**
+   * Text at twice its size. Every component should grow around it, with nothing clipped.
+   */
+  @Test
+  fun largeText() = runComposeUiTest {
+    setContent {
+      val density = Density(
+        density = LocalDensity.current.density,
+        fontScale = 2f,
+      )
+      CompositionLocalProvider(LocalDensity provides density) {
+        Gallery {
+          ButtonSize.entries.forEach { size ->
+            Button(
+              text = "Save changes",
+              onClick = {},
+              style = AppTheme.stylesheet.buttonStyle(ButtonType.Accent, size),
+            )
+          }
+          TextField(
+            value = "Taco night",
+            onValueChange = {},
+            label = "Event name",
+          )
+          RowItem(
+            title = "Let guests bring plus-ones",
+            trailing = RowTrailingAccessory.Navigation,
+            onClick = {},
+          )
+        }
+      }
+    }
+    assertScreenshot("large_text")
+  }
+
+  @Composable
+  private fun RowsContent() {
+    Column {
+      RowItem(
+        title = "Allow plus-ones",
+        trailing = RowTrailingAccessory.Checkbox(
+          checked = true,
+          onCheckedChange = {},
+        ),
+      )
+      RowItem(
+        title = "Send reminders",
+        trailing = RowTrailingAccessory.Checkbox(
+          checked = false,
+          onCheckedChange = {},
+        ),
+      )
+      RowItem(
+        title = "Date",
+        trailing = RowTrailingAccessory.Value("Sat, Mar 14"),
+      )
+      RowItem(
+        title = "Location",
+        trailing = RowTrailingAccessory.Navigation,
+        onClick = {},
+      )
+      RowItem(
+        title = "Turned off",
+        trailing = RowTrailingAccessory.Navigation,
+        onClick = {},
+        enabled = false,
+      )
+    }
+  }
+
+  @Composable
+  private fun Gallery(content: @Composable () -> Unit) {
+    AppTheme {
+      Column(
+        modifier = Modifier
+          .testTag(ScreenshotTag)
+          .width(400.dp)
+          .background(AppTheme.stylesheet.colors.surfaceBackground)
+          .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+      ) {
+        content()
+      }
+    }
+  }
+}
