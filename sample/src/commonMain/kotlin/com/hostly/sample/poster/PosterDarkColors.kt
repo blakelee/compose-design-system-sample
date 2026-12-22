@@ -11,10 +11,12 @@ internal object PosterDarkColors : ColorTokens {
   override val textDisabled = PosterPrimitives.Stone500
   override val textOnAccent = PosterPrimitives.Ink
   override val textOnPrimary = PosterPrimitives.Ink
+  override val textOnDanger = PosterPrimitives.Ink
   override val textAccent = PosterPrimitives.Violet300
   override val textDanger = PosterPrimitives.Red300
 
   override val surfaceBackground = PosterPrimitives.Ink
+  override val surfaceElevated = PosterPrimitives.Ink
 
   override val surfaceAccent = PosterPrimitives.Yellow
   override val surfaceAccentHover = PosterPrimitives.YellowDark
@@ -25,6 +27,10 @@ internal object PosterDarkColors : ColorTokens {
   override val surfacePrimaryHover = PosterPrimitives.PaperDark
   override val surfacePrimaryPressed = PosterPrimitives.PaperDarker
   override val surfacePrimaryDisabled = PosterPrimitives.InkSofter
+
+  override val surfaceDanger = PosterPrimitives.Red300
+  override val surfaceDangerHover = PosterPrimitives.Red400
+  override val surfaceDangerPressed = PosterPrimitives.Red500
 
   override val surfaceSecondaryHover = PosterPrimitives.InkSoft
   override val surfaceSecondaryPressed = PosterPrimitives.InkSofter

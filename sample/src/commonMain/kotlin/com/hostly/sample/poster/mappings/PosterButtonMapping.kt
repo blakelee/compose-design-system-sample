@@ -30,6 +30,7 @@ internal fun mapPosterButtonStyle(
       normal = colors.borderPrimary,
       focused = when (inputs.type) {
         ButtonType.Primary -> colors.textOnPrimary
+        ButtonType.Danger -> colors.textOnDanger
         ButtonType.Accent, ButtonType.Ghost -> colors.borderFocus
       },
       disabled = colors.textDisabled,

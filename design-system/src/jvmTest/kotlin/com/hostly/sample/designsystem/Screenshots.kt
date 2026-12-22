@@ -16,18 +16,24 @@ const val ScreenshotTag = "screenshot"
 private val GoldenDirectory = File("src/jvmTest/screenshots")
 
 /**
- * Captures the node tagged [ScreenshotTag] and compares it with `src/jvmTest/screenshots/<name>.png`.
+ * Captures the node with this [tag] and compares it with `src/jvmTest/screenshots/<name>.png`.
  *
  * Run `./gradlew :design-system:jvmTest -Precord` to write new goldens. Font rendering differs a
  * little between operating systems, so record goldens on the machine that checks them.
  */
 @OptIn(ExperimentalTestApi::class)
-fun ComposeUiTest.assertScreenshot(name: String) {
+fun ComposeUiTest.assertScreenshot(
+  name: String,
+  tag: String = ScreenshotTag,
+) {
   waitForIdle()
-  val actual = onNodeWithTag(ScreenshotTag).captureToImage().toAwtImage()
+  val actual = onNodeWithTag(tag).captureToImage().toAwtImage()
   val golden = File(GoldenDirectory, "$name.png")
   val record = System.getProperty("record") == "true"
 
+  if (!golden.exists() && System.getenv("CI") != null) {
+    fail("$name has no golden. Record it on your machine and commit it.")
+  }
   if (record || !golden.exists()) {
     GoldenDirectory.mkdirs()
     ImageIO.write(actual, "png", golden)

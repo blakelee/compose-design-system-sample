@@ -53,6 +53,11 @@ class PosterStylesheetTest {
         "textDanger" to (colors.textDanger to colors.surfaceBackground),
         "textOnAccent" to (colors.textOnAccent to colors.surfaceAccent),
         "textOnAccent, pressed" to (colors.textOnAccent to colors.surfaceAccentPressed),
+        "textPrimary on a menu" to (colors.textPrimary to colors.surfaceElevated),
+        "textSecondary on a dialog" to (colors.textSecondary to colors.surfaceElevated),
+        "textDanger on a menu" to (colors.textDanger to colors.surfaceElevated),
+        "textOnDanger" to (colors.textOnDanger to colors.surfaceDanger),
+        "textOnDanger, pressed" to (colors.textOnDanger to colors.surfaceDangerPressed),
         "textOnPrimary" to (colors.textOnPrimary to colors.surfacePrimary),
         "textOnPrimary, pressed" to (colors.textOnPrimary to colors.surfacePrimaryPressed),
       )

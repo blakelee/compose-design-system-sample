@@ -2,7 +2,6 @@ package com.hostly.sample.poster.mappings
 
 import androidx.compose.ui.graphics.Color
 import com.hostly.sample.designsystem.core.StateColors
-import com.hostly.sample.designsystem.core.States
 import com.hostly.sample.designsystem.styles.CheckboxStyle
 import com.hostly.sample.designsystem.styles.RectangleStyle
 import com.hostly.sample.designsystem.theme.Stylesheet
@@ -27,14 +26,10 @@ internal fun mapPosterCheckboxStyle(stylesheet: Stylesheet): CheckboxStyle {
       borderColor = posterOutline(colors),
       borderWidth = dimensions.borderWidth,
     ),
-    checkColors = StateColors(Color.Unspecified)
-      .withRule(
-        color = colors.textOnAccent,
-        require = States.Checked,
-      )
-      .withRule(
-        color = colors.textDisabled,
-        require = States.mask(States.Checked, States.Disabled),
-      ),
+    checkColors = StateColors(
+      normal = Color.Unspecified,
+      checked = colors.textOnAccent,
+      disabledChecked = colors.textDisabled,
+    ),
   )
 }

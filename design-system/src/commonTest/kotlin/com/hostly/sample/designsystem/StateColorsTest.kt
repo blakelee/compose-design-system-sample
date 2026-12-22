@@ -81,6 +81,31 @@ class StateColorsTest {
   }
 
   @Test
+  fun `a state the style never set never hides one it did`() {
+    val checkedOnly = StateColors(
+      normal = NormalColor,
+      checked = CheckedColor,
+    )
+    listOf(Hovered, Pressed, Focused, Disabled, Selected, Error).forEach { state ->
+      assertEquals(
+        expected = CheckedColor,
+        actual = checkedOnly.colorFor(state, Checked),
+      )
+    }
+
+    val errorOnly = StateColors(
+      normal = NormalColor,
+      error = ErrorColor,
+    )
+    listOf(Hovered, Pressed, Focused).forEach { state ->
+      assertEquals(
+        expected = ErrorColor,
+        actual = errorOnly.colorFor(state, Error),
+      )
+    }
+  }
+
+  @Test
   fun `a rule can forbid a state`() {
     val withError = colors.withRule(
       color = ErrorColor,

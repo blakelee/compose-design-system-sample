@@ -22,4 +22,8 @@ internal object PosterDimensions : DimensionTokens by DefaultDimensions {
   override val switchWidth = 48.dp
   override val switchHeight = 28.dp
   override val switchThumbSize = 16.dp
+
+  // Poster uses outlines instead of shadows.
+  override val elevationHeader = 0.dp
+  override val elevationOverlay = 0.dp
 }

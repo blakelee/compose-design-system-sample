@@ -27,5 +27,9 @@ internal object PosterPrimitives {
   val Violet600 = Color(0xFF5B2BE0)
 
   val Red300 = Color(0xFFFF8F7D)
+  val Red400 = Color(0xFFF57C68)
+  val Red500 = Color(0xFFE46A55)
   val Red600 = Color(0xFFB8230F)
+  val Red700 = Color(0xFF8F1A0A)
+  val Red800 = Color(0xFF661206)
 }

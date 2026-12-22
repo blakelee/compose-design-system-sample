@@ -63,6 +63,23 @@ class PlanDinnerRobot(
     test.onButton("Save").performClick()
   }
 
+  fun tapClose() {
+    test.onButton(contentDescription = "Close").performClick()
+  }
+
+  fun chooseFromMenu(item: String) {
+    test.onButton(contentDescription = "More options").performClick()
+    test.onButton(item).performClick()
+  }
+
+  fun confirmDiscard() {
+    test.onButton("Discard").performClick()
+  }
+
+  fun keepEditing() {
+    test.onButton("Keep editing").performClick()
+  }
+
   fun seeSaveDisabled() {
     test.onButton("Save").assertIsNotEnabled()
   }

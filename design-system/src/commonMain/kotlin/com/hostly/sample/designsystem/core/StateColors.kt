@@ -18,8 +18,9 @@ import com.hostly.sample.designsystem.core.States.Selected
  * matches, so the order is the real design decision. Extra states never stop a match: a rule that
  * needs only [Pressed] still matches when the component is pressed, hovered and focused.
  *
- * Anything you leave out falls back to [normal] (or to the closest related state), so a style
- * only lists the states it cares about.
+ * A style only lists the states it cares about. A state you leave out adds no rule, so it can
+ * never hide one you set: `StateColors(normal, checked = blue)` stays blue while it's hovered.
+ * [normal] is what's left when nothing matches.
  */
 @Immutable
 class StateColors private constructor(
@@ -28,34 +29,43 @@ class StateColors private constructor(
 ) {
   constructor(
     normal: Color,
-    disabled: Color = normal,
-    pressed: Color = normal,
-    focused: Color = normal,
-    hovered: Color = normal,
-    selected: Color = normal,
-    checked: Color = normal,
-    pressedChecked: Color = checked,
-    disabledChecked: Color = disabled,
-    hoveredChecked: Color = hovered,
-    error: Color = normal,
-    errorPressed: Color = pressed,
-    errorFocused: Color = focused,
+    disabled: Color? = null,
+    pressed: Color? = null,
+    focused: Color? = null,
+    hovered: Color? = null,
+    selected: Color? = null,
+    checked: Color? = null,
+    error: Color? = null,
+    pressedChecked: Color? = null,
+    disabledChecked: Color? = null,
+    hoveredChecked: Color? = null,
+    errorPressed: Color? = null,
+    errorFocused: Color? = null,
   ) : this(
     rules = buildList {
+      fun rule(
+        color: Color?,
+        vararg states: Int,
+      ) {
+        if (color != null) {
+          add(Rule(color, require = States.mask(*states)))
+        }
+      }
+
       // Most specific first. Selected sits above hovered, so a pointer never hides a selection.
       // Error + pressed sits above pressed, so a field keeps its error color while you tap it.
-      add(Rule(hoveredChecked, require = States.mask(Hovered, Checked)))
-      add(Rule(disabledChecked, require = States.mask(Disabled, Checked)))
-      add(Rule(disabled, require = Disabled))
-      add(Rule(pressedChecked, require = States.mask(Pressed, Checked)))
-      add(Rule(checked, require = Checked))
-      add(Rule(errorPressed, require = States.mask(Error, Pressed)))
-      add(Rule(pressed, require = Pressed))
-      add(Rule(errorFocused, require = States.mask(Error, Focused)))
-      add(Rule(selected, require = Selected))
-      add(Rule(hovered, require = Hovered))
-      add(Rule(focused, require = Focused))
-      add(Rule(error, require = Error))
+      rule(hoveredChecked, Hovered, Checked)
+      rule(disabledChecked, Disabled, Checked)
+      rule(disabled, Disabled)
+      rule(pressedChecked, Pressed, Checked)
+      rule(checked, Checked)
+      rule(errorPressed, Error, Pressed)
+      rule(pressed, Pressed)
+      rule(errorFocused, Error, Focused)
+      rule(selected, Selected)
+      rule(hovered, Hovered)
+      rule(focused, Focused)
+      rule(error, Error)
     },
     normal = normal,
   )

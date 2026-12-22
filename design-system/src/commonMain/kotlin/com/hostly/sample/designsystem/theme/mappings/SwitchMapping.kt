@@ -3,7 +3,6 @@ package com.hostly.sample.designsystem.theme.mappings
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.DpSize
 import com.hostly.sample.designsystem.core.StateColors
-import com.hostly.sample.designsystem.core.States
 import com.hostly.sample.designsystem.styles.RectangleStyle
 import com.hostly.sample.designsystem.styles.SwitchStyle
 import com.hostly.sample.designsystem.theme.Stylesheet
@@ -28,11 +27,10 @@ fun mapSwitchStyle(stylesheet: Stylesheet): SwitchStyle {
         hoveredChecked = colors.surfaceAccentHover,
         disabledChecked = colors.surfaceAccentDisabled,
       ),
-      // The ring has to show on a blue track too, so it uses the text color and outranks checked.
-      borderColor = StateColors(Color.Unspecified).withRule(
-        color = colors.textPrimary,
-        require = States.Focused,
-        forbid = States.Disabled,
+      // The ring has to show on a blue track too, so it uses the text color.
+      borderColor = StateColors(
+        normal = Color.Unspecified,
+        focused = colors.textPrimary,
       ),
       borderWidth = dimensions.borderWidth,
     ),

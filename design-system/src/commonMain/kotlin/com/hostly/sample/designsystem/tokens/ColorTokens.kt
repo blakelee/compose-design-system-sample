@@ -13,10 +13,14 @@ interface ColorTokens {
   val textDisabled: Color
   val textOnAccent: Color
   val textOnPrimary: Color
+  val textOnDanger: Color
   val textAccent: Color
   val textDanger: Color
 
   val surfaceBackground: Color
+
+  /** Anything that floats over the screen: menus and dialogs. */
+  val surfaceElevated: Color
 
   val surfaceAccent: Color
   val surfaceAccentHover: Color
@@ -27,6 +31,10 @@ interface ColorTokens {
   val surfacePrimaryHover: Color
   val surfacePrimaryPressed: Color
   val surfacePrimaryDisabled: Color
+
+  val surfaceDanger: Color
+  val surfaceDangerHover: Color
+  val surfaceDangerPressed: Color
 
   val surfaceSecondaryHover: Color
   val surfaceSecondaryPressed: Color

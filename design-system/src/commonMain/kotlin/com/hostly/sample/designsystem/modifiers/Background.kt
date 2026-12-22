@@ -22,3 +22,8 @@ fun Modifier.background(
   style: RectangleStyle,
   indicationState: VisualIndicationState,
 ): Modifier = background(BackgroundStyle(style), indicationState)
+
+/** For a rectangle nobody interacts with, like a badge, a menu or a dialog. */
+fun Modifier.background(style: RectangleStyle): Modifier = background(style, Resting)
+
+private val Resting = VisualIndicationState()

@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Tests, Android and iOS
+    # The screenshots were recorded on a Mac, and iOS only compiles on one.
+    runs-on: macos-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Run the tests
+        run: ./gradlew :design-system:jvmTest :sample:jvmTest --continue
+
+      - name: Build the Android app
+        run: ./gradlew :androidApp:assembleDebug
+
+      - name: Compile for iOS
+        run: ./gradlew :sample:compileKotlinIosSimulatorArm64
+
+      - name: Keep the failed screenshots and reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-reports
+          path: |
+            */build/reports/tests
+            design-system/build/screenshot-failures
+          if-no-files-found: ignore

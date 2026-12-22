@@ -3,7 +3,6 @@ package com.hostly.sample.designsystem.theme.mappings
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.ui.graphics.Color
 import com.hostly.sample.designsystem.core.StateColors
-import com.hostly.sample.designsystem.core.States
 import com.hostly.sample.designsystem.styles.RectangleStyle
 import com.hostly.sample.designsystem.styles.RowLayoutStyle
 import com.hostly.sample.designsystem.styles.RowStyle
@@ -30,15 +29,12 @@ fun mapRowStyle(stylesheet: Stylesheet): RowStyle {
         normal = Color.Unspecified,
         hovered = colors.surfaceSecondaryHover,
         pressed = colors.surfaceSecondaryPressed,
-        // A checked row still shows a press, so name the checked combinations too.
-        pressedChecked = colors.surfaceSecondaryPressed,
         disabled = Color.Unspecified,
       ),
-      // The row owns the focus ring, checked or not. It steps aside while a pointer is over it.
-      borderColor = StateColors(Color.Unspecified).withRule(
-        color = colors.borderFocus,
-        require = States.Focused,
-        forbid = States.mask(States.Disabled, States.Hovered),
+      // The row owns the focus ring, not the control at the end of it.
+      borderColor = StateColors(
+        normal = Color.Unspecified,
+        focused = colors.borderFocus,
       ),
       borderWidth = dimensions.borderWidthFocused,
     ),

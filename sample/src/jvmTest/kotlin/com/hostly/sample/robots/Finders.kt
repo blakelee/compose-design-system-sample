@@ -5,7 +5,7 @@ import androidx.compose.ui.test.SemanticsNodeInteractionsProvider
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
-import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.hasTextExactly
 import com.hostly.sample.designsystem.components.TestTags
 
 /*
@@ -19,7 +19,7 @@ fun SemanticsNodeInteractionsProvider.onButton(
 ): SemanticsNodeInteraction {
   var matcher = hasClickAction()
   if (text != null) {
-    matcher = matcher and hasText(text, ignoreCase = true)
+    matcher = matcher and hasTextExactly(text)
   }
   if (contentDescription != null) {
     matcher = matcher and hasContentDescription(contentDescription)

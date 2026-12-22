@@ -6,4 +6,6 @@ package com.hostly.sample.designsystem.components
 object TestTags {
   const val TextField = "text_field"
   const val TextFieldEmail = "text_field_email"
+  const val Menu = "menu"
+  const val Dialog = "dialog"
 }

@@ -28,4 +28,12 @@ object DefaultDimensions : DimensionTokens {
   override val switchWidth = 32.dp
   override val switchHeight = 18.dp
   override val switchThumbSize = 14.dp
+  override val headerMinHeight = 64.dp
+  override val headerButtonSize = 40.dp
+  override val menuMinWidth = 200.dp
+  override val menuItemMinHeight = 44.dp
+  override val dialogMaxWidth = 400.dp
+
+  override val elevationHeader = 4.dp
+  override val elevationOverlay = 16.dp
 }

@@ -7,7 +7,11 @@ import com.hostly.sample.designsystem.styles.ButtonSize
 import com.hostly.sample.designsystem.styles.ButtonStyle
 import com.hostly.sample.designsystem.styles.ButtonType
 import com.hostly.sample.designsystem.styles.CheckboxStyle
+import com.hostly.sample.designsystem.styles.DialogStyle
+import com.hostly.sample.designsystem.styles.HeaderContainerStyle
+import com.hostly.sample.designsystem.styles.HeaderStyle
 import com.hostly.sample.designsystem.styles.LabelType
+import com.hostly.sample.designsystem.styles.MenuStyle
 import com.hostly.sample.designsystem.styles.RowStyle
 import com.hostly.sample.designsystem.styles.SwitchStyle
 import com.hostly.sample.designsystem.styles.TextFieldStyle
@@ -35,6 +39,10 @@ class Stylesheet(
   val rowStyle: RowStyle by lazyStyle(mappings.row)
   val switchStyle: SwitchStyle by lazyStyle(mappings.switch)
   val textFieldStyle: TextFieldStyle by lazyStyle(mappings.textField)
+  val headerStyle: HeaderStyle by lazyStyle(mappings.header)
+  val headerContainerStyle: HeaderContainerStyle by lazyStyle(mappings.headerContainer)
+  val menuStyle: MenuStyle by lazyStyle(mappings.menu)
+  val dialogStyle: DialogStyle by lazyStyle(mappings.dialog)
 
   /**
    * Describe the decision, not the values: `buttonStyle(ButtonType.Primary)`.

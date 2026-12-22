@@ -15,10 +15,12 @@ class DarkColors(
   override val textDisabled = Primitives.Gray600
   override val textOnAccent = Primitives.White
   override val textOnPrimary = Primitives.Gray950
+  override val textOnDanger = Primitives.White
   override val textAccent = accent.c400
   override val textDanger = Primitives.Red400
 
   override val surfaceBackground = Primitives.Gray950
+  override val surfaceElevated = Primitives.Gray900
 
   override val surfaceAccent = accent.c500
   override val surfaceAccentHover = accent.c600
@@ -30,8 +32,12 @@ class DarkColors(
   override val surfacePrimaryPressed = Primitives.Gray300
   override val surfacePrimaryDisabled = Primitives.Gray800
 
-  override val surfaceSecondaryHover = Primitives.Gray900
-  override val surfaceSecondaryPressed = Primitives.Gray800
+  override val surfaceDanger = Primitives.Red600
+  override val surfaceDangerHover = Primitives.Red700
+  override val surfaceDangerPressed = Primitives.Red800
+
+  override val surfaceSecondaryHover = Primitives.Gray800
+  override val surfaceSecondaryPressed = Primitives.Gray700
 
   override val surfaceSwitchOff = Primitives.Gray600
   override val surfaceSwitchThumb = Primitives.White

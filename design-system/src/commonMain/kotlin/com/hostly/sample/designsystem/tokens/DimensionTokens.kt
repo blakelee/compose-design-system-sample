@@ -35,4 +35,15 @@ interface DimensionTokens {
   val switchWidth: Dp
   val switchHeight: Dp
   val switchThumbSize: Dp
+  val headerMinHeight: Dp
+  val headerButtonSize: Dp
+  val menuMinWidth: Dp
+  val menuItemMinHeight: Dp
+  val dialogMaxWidth: Dp
+
+  /** The shadow under a header once content scrolls beneath it. */
+  val elevationHeader: Dp
+
+  /** The shadow under menus and dialogs. */
+  val elevationOverlay: Dp
 }

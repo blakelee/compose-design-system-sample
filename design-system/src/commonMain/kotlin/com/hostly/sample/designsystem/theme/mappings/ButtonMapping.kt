@@ -39,6 +39,14 @@ fun mapButtonStyle(
       disabled = colors.surfacePrimaryDisabled,
     )
 
+    ButtonType.Danger -> StateColors(
+      normal = colors.surfaceDanger,
+      hovered = colors.surfaceDangerHover,
+      focused = colors.surfaceDangerHover,
+      pressed = colors.surfaceDangerPressed,
+      disabled = colors.surfacePrimaryDisabled,
+    )
+
     // No fill at rest. The pressed fill fades in from nothing, never from black.
     ButtonType.Ghost -> StateColors(
       normal = Color.Unspecified,
@@ -60,6 +68,11 @@ fun mapButtonStyle(
       disabled = colors.textDisabled,
     )
 
+    ButtonType.Danger -> StateColors(
+      normal = colors.textOnDanger,
+      disabled = colors.textDisabled,
+    )
+
     ButtonType.Ghost -> StateColors(
       normal = colors.textPrimary,
       disabled = colors.textDisabled,
@@ -70,6 +83,7 @@ fun mapButtonStyle(
   val focusRingColor = when (inputs.type) {
     ButtonType.Accent -> colors.textOnAccent
     ButtonType.Primary -> colors.textOnPrimary
+    ButtonType.Danger -> colors.textOnDanger
     ButtonType.Ghost -> colors.borderFocus
   }
 

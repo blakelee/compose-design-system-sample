@@ -2,7 +2,9 @@ package com.hostly.sample.designsystem
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -10,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -27,9 +30,16 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.hostly.sample.designsystem.components.Button
 import com.hostly.sample.designsystem.components.CheckboxBox
+import com.hostly.sample.designsystem.components.Dialog
+import com.hostly.sample.designsystem.components.Header
+import com.hostly.sample.designsystem.components.HeaderBar
+import com.hostly.sample.designsystem.components.HeaderTrailingAccessory
+import com.hostly.sample.designsystem.components.Menu
+import com.hostly.sample.designsystem.components.MenuItem
 import com.hostly.sample.designsystem.components.RowItem
 import com.hostly.sample.designsystem.components.RowTrailingAccessory
 import com.hostly.sample.designsystem.components.Switch
+import com.hostly.sample.designsystem.components.TestTags
 import com.hostly.sample.designsystem.components.TextField
 import com.hostly.sample.designsystem.indication.VisualIndicationState
 import com.hostly.sample.designsystem.styles.ButtonSize
@@ -325,6 +335,93 @@ class ComponentScreenshotTest {
     assertScreenshot("switches")
   }
 
+  @Test
+  fun headers() = runComposeUiTest {
+    setContent {
+      Gallery {
+        val menu = HeaderTrailingAccessory.Menu(items = emptyList())
+        HeaderBar(
+          header = Header.Parent(
+            title = "Home",
+            trailing = menu,
+          ),
+        )
+        HeaderBar(
+          header = Header.Child(
+            title = "Guests",
+            onBackClick = {},
+            trailing = menu,
+          ),
+        )
+        HeaderBar(
+          header = Header.Modal(
+            title = "A long title that needs a second line",
+            onCloseClick = {},
+          ),
+        )
+      }
+    }
+    assertScreenshot("headers")
+  }
+
+  @Test
+  fun menu() = runComposeUiTest {
+    setContent {
+      Gallery {
+        Box(modifier = Modifier.align(Alignment.End)) {
+          Button(
+            text = "Sort",
+            onClick = {},
+          )
+          Menu(
+            isOpen = true,
+            onDismiss = {},
+            items = listOf(
+              MenuItem(
+                text = "Newest first",
+                onClick = {},
+                isSelected = true,
+              ),
+              MenuItem(
+                text = "Oldest first",
+                onClick = {},
+              ),
+              MenuItem(
+                text = "By distance",
+                onClick = {},
+                isEnabled = false,
+              ),
+              MenuItem(
+                text = "Delete all",
+                onClick = {},
+                isDestructive = true,
+              ),
+            ),
+          )
+        }
+      }
+    }
+    assertScreenshot("menu", tag = TestTags.Menu)
+  }
+
+  @Test
+  fun dialog() = runComposeUiTest {
+    setContent {
+      AppTheme {
+        Dialog(
+          title = "Discard this dinner?",
+          message = "Nothing you've added will be saved.",
+          confirmText = "Discard",
+          dismissText = "Keep editing",
+          onConfirm = {},
+          onDismiss = {},
+          isDestructive = true,
+        )
+      }
+    }
+    assertScreenshot("dialog", tag = TestTags.Dialog)
+  }
+
   @Composable
   private fun RowsContent() {
     Column {
@@ -363,7 +460,7 @@ class ComponentScreenshotTest {
   @Composable
   private fun Gallery(
     colors: ColorTokens = LightColors(),
-    content: @Composable () -> Unit,
+    content: @Composable ColumnScope.() -> Unit,
   ) {
     AppTheme(colors = colors) {
       Column(
