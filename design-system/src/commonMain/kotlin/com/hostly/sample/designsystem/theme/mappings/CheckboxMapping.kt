@@ -7,7 +7,7 @@ import com.hostly.sample.designsystem.styles.CheckboxStyle
 import com.hostly.sample.designsystem.styles.RectangleStyle
 import com.hostly.sample.designsystem.theme.Stylesheet
 
-internal fun mapCheckboxStyle(stylesheet: Stylesheet): CheckboxStyle {
+fun mapCheckboxStyle(stylesheet: Stylesheet): CheckboxStyle {
   val colors = stylesheet.colors
   return CheckboxStyle(
     size = stylesheet.dimensions.checkboxSize,

@@ -78,4 +78,31 @@ class PlanDinnerScreenTest {
       seeName("Taco night")
     }
   }
+
+  @Test
+  fun the_new_design_system_keeps_the_screen_working() = runComposeUiTest {
+    var saved: PlanDinnerResult? = null
+    setContent {
+      SampleApp(
+        onSave = { saved = it },
+        onCancel = {},
+      )
+    }
+
+    planDinner {
+      enterName("Taco night")
+      toggleDesignSystem()
+      seeName("Taco night")
+      togglePlusOnes()
+      tapSave()
+    }
+
+    assertEquals(
+      expected = PlanDinnerResult(
+        name = "Taco night",
+        allowPlusOnes = false,
+      ),
+      actual = saved,
+    )
+  }
 }

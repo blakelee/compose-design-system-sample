@@ -31,8 +31,39 @@ This is a reference project, not a library. It is a cut-down version of the idea
 | Row accessories as a sealed menu | [`components/RowItem.kt`](design-system/src/commonMain/kotlin/com/hostly/sample/designsystem/components/RowItem.kt) |
 | A feature's own stylesheet, built from the main one | [`BadgeStylesheet.kt`](sample/src/commonMain/kotlin/com/hostly/sample/screens/BadgeStylesheet.kt) |
 | A screen that only names decisions | [`PlanDinnerScreen.kt`](sample/src/commonMain/kotlin/com/hostly/sample/screens/PlanDinnerScreen.kt) |
+| Swappable mappings, for moving to a new design system | [`theme/StylesheetMappings.kt`](design-system/src/commonMain/kotlin/com/hostly/sample/designsystem/theme/StylesheetMappings.kt) |
+| A second design system, built outside the module | [`poster/`](sample/src/commonMain/kotlin/com/hostly/sample/poster) |
 
 Nothing in `design-system` imports Material.
+
+## Moving to a new design system
+
+![The same screen in the original system, then in Poster, light and dark](images/design-systems.png)
+
+This is one screen, drawn by the same components, in two design systems. Turn on **New design system** in the demo to switch while it's running.
+
+The second system is called Poster. It lives in the app and only uses what `design-system` makes public. To move an app to it:
+
+1. **Fill in the tokens.** New colors, sizes and fonts go into the same `ColorTokens`, `DimensionTokens` and `Typography`. In Poster, that alone restyles the labels and text fields.
+2. **Replace the mappings that tokens can't express.** Poster's buttons are outlined boxes instead of pills, so it needs its own button mapping. Do these one component at a time, because anything you leave out keeps its current mapping:
+
+   ```kotlin
+   Stylesheet(
+     colors = PosterLightColors,
+     dimensions = PosterDimensions,
+     typography = PosterTypography,
+     mappings = StylesheetMappings(
+       button = ::mapPosterButtonStyle,
+     ),
+   )
+   ```
+
+3. **Roll it out where you like.** `AppTheme(stylesheet = posterStylesheet(isDark))` can wrap the whole app, sit behind a feature flag, or wrap one screen inside the old theme.
+4. **Delete the old tokens and mappings** once nothing uses them.
+
+Screens don't change, because they only ever named decisions like `ButtonType.Accent`. A feature's own stylesheet follows too: the "3 going" badge changes with the checkbox it borrows from.
+
+It has a limit. A stylesheet changes how a component looks, not how it's laid out or what it does. If the new system moves a label or adds an icon, that component needs a code change.
 
 ## Three rules the code follows
 

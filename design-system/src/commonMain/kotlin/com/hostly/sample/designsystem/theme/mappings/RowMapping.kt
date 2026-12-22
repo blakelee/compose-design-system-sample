@@ -10,7 +10,7 @@ import com.hostly.sample.designsystem.styles.RowStyle
 import com.hostly.sample.designsystem.styles.SwitchStyle
 import com.hostly.sample.designsystem.theme.Stylesheet
 
-internal fun mapRowStyle(stylesheet: Stylesheet): RowStyle {
+fun mapRowStyle(stylesheet: Stylesheet): RowStyle {
   val colors = stylesheet.colors
   val dimensions = stylesheet.dimensions
   return RowStyle(

@@ -8,7 +8,7 @@ import com.hostly.sample.designsystem.styles.RectangleStyle
 import com.hostly.sample.designsystem.styles.SwitchStyle
 import com.hostly.sample.designsystem.theme.Stylesheet
 
-internal fun mapSwitchStyle(stylesheet: Stylesheet): SwitchStyle {
+fun mapSwitchStyle(stylesheet: Stylesheet): SwitchStyle {
   val colors = stylesheet.colors
   val dimensions = stylesheet.dimensions
   return SwitchStyle(

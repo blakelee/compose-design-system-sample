@@ -8,7 +8,7 @@ import com.hostly.sample.designsystem.styles.RectangleStyle
 import com.hostly.sample.designsystem.styles.TextFieldStyle
 import com.hostly.sample.designsystem.theme.Stylesheet
 
-internal fun mapTextFieldStyle(stylesheet: Stylesheet): TextFieldStyle {
+fun mapTextFieldStyle(stylesheet: Stylesheet): TextFieldStyle {
   val colors = stylesheet.colors
   val dimensions = stylesheet.dimensions
   val rectangle = RectangleStyle(

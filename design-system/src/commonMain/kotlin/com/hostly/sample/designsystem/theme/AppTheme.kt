@@ -40,6 +40,21 @@ object AppTheme {
         typography = typography,
       )
     }
+    AppTheme(
+      stylesheet = stylesheet,
+      content = content,
+    )
+  }
+
+  /**
+   * Themes [content] with a [stylesheet] you built, such as one for a whole new design system. It
+   * can wrap the app, or a single screen inside another theme.
+   */
+  @Composable
+  operator fun invoke(
+    stylesheet: Stylesheet,
+    content: @Composable () -> Unit,
+  ) {
     CompositionLocalProvider(
       LocalStylesheet provides stylesheet,
       LocalCustomStylesheets provides emptyMap(),

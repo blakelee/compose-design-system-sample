@@ -35,6 +35,10 @@ class PlanDinnerRobot(
     test.onNodeWithText("Dark theme").performClick()
   }
 
+  fun toggleDesignSystem() {
+    test.onNodeWithText("New design system").performClick()
+  }
+
   fun isDark(): Boolean {
     val state = test.onNodeWithText("Dark theme")
       .fetchSemanticsNode()

@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,6 +38,8 @@ const val MaxNameLength = 40
 fun PlanDinnerScreen(
   isDark: Boolean,
   onDarkChange: (Boolean) -> Unit,
+  usePoster: Boolean,
+  onPosterChange: (Boolean) -> Unit,
   onSave: (PlanDinnerResult) -> Unit,
   onCancel: () -> Unit,
   modifier: Modifier = Modifier,
@@ -64,6 +68,7 @@ fun PlanDinnerScreen(
         .drawBehind {
           drawRect(background.value)
         }
+        .verticalScroll(rememberScrollState())
         .safeDrawingPadding()
         .padding(spacing.spacing300),
       verticalArrangement = Arrangement.spacedBy(spacing.spacing300),
@@ -132,13 +137,22 @@ fun PlanDinnerScreen(
         )
       }
 
-      RowItem(
-        title = "Dark theme",
-        trailing = RowTrailingAccessory.Switch(
-          checked = isDark,
-          onCheckedChange = onDarkChange,
-        ),
-      )
+      Column {
+        RowItem(
+          title = "Dark theme",
+          trailing = RowTrailingAccessory.Switch(
+            checked = isDark,
+            onCheckedChange = onDarkChange,
+          ),
+        )
+        RowItem(
+          title = "New design system",
+          trailing = RowTrailingAccessory.Switch(
+            checked = usePoster,
+            onCheckedChange = onPosterChange,
+          ),
+        )
+      }
 
       Label(
         text = "Everything on this screen comes from one stylesheet.",

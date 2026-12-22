@@ -12,19 +12,13 @@ import com.hostly.sample.designsystem.styles.RowStyle
 import com.hostly.sample.designsystem.styles.SwitchStyle
 import com.hostly.sample.designsystem.styles.TextFieldStyle
 import com.hostly.sample.designsystem.styles.inputs.ButtonStyleInputs
-import com.hostly.sample.designsystem.theme.mappings.mapButtonStyle
-import com.hostly.sample.designsystem.theme.mappings.mapCheckboxStyle
-import com.hostly.sample.designsystem.theme.mappings.mapLabelStyle
-import com.hostly.sample.designsystem.theme.mappings.mapRowStyle
-import com.hostly.sample.designsystem.theme.mappings.mapSwitchStyle
-import com.hostly.sample.designsystem.theme.mappings.mapTextFieldStyle
 import com.hostly.sample.designsystem.tokens.ColorTokens
 import com.hostly.sample.designsystem.tokens.DimensionTokens
 import com.hostly.sample.designsystem.tokens.Typography
 
 /**
  * The one object a screen reads its look from. It holds the tokens, and every component style is
- * built from them the first time something asks for it.
+ * built from them the first time something asks for it. The [StylesheetMappings] decide how.
  *
  * Read it with `AppTheme.stylesheet`. Never take it as a parameter.
  */
@@ -33,13 +27,14 @@ class Stylesheet(
   val colors: ColorTokens,
   val dimensions: DimensionTokens,
   val typography: Typography,
+  mappings: StylesheetMappings = StylesheetMappings(),
 ) {
-  private val textStyles: LazyMap<LabelType, TextStyle> = lazyMap(::mapLabelStyle)
-  private val buttonStyles: LazyMap<ButtonStyleInputs, ButtonStyle> = lazyMap(::mapButtonStyle)
-  val checkboxStyle: CheckboxStyle by lazyStyle(::mapCheckboxStyle)
-  val rowStyle: RowStyle by lazyStyle(::mapRowStyle)
-  val switchStyle: SwitchStyle by lazyStyle(::mapSwitchStyle)
-  val textFieldStyle: TextFieldStyle by lazyStyle(::mapTextFieldStyle)
+  private val textStyles: LazyMap<LabelType, TextStyle> = lazyMap(mappings.label)
+  private val buttonStyles: LazyMap<ButtonStyleInputs, ButtonStyle> = lazyMap(mappings.button)
+  val checkboxStyle: CheckboxStyle by lazyStyle(mappings.checkbox)
+  val rowStyle: RowStyle by lazyStyle(mappings.row)
+  val switchStyle: SwitchStyle by lazyStyle(mappings.switch)
+  val textFieldStyle: TextFieldStyle by lazyStyle(mappings.textField)
 
   /**
    * Describe the decision, not the values: `buttonStyle(ButtonType.Primary)`.

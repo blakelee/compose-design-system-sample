@@ -15,7 +15,7 @@ import com.hostly.sample.designsystem.theme.Stylesheet
 /**
  * Mappings turn tokens into finished styles. This is where product decisions live, written once.
  */
-internal fun mapButtonStyle(
+fun mapButtonStyle(
   stylesheet: Stylesheet,
   inputs: ButtonStyleInputs,
 ): ButtonStyle {

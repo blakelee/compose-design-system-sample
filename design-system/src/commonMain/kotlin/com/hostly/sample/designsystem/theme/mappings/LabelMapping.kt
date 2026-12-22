@@ -8,7 +8,7 @@ import com.hostly.sample.designsystem.theme.withColor
 /**
  * The named type styles, in the default text color.
  */
-internal fun mapLabelStyle(
+fun mapLabelStyle(
   stylesheet: Stylesheet,
   type: LabelType,
 ): TextStyle {

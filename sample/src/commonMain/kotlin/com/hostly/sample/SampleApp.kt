@@ -9,14 +9,18 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import com.hostly.sample.designsystem.theme.AppTheme
+import com.hostly.sample.designsystem.theme.Stylesheet
 import com.hostly.sample.designsystem.tokens.DarkColors
+import com.hostly.sample.designsystem.tokens.DefaultDimensions
 import com.hostly.sample.designsystem.tokens.LightColors
+import com.hostly.sample.designsystem.tokens.Typography
+import com.hostly.sample.poster.posterStylesheet
 import com.hostly.sample.screens.PlanDinnerResult
 import com.hostly.sample.screens.PlanDinnerScreen
 
 /**
- * The whole demo. It starts in the device's theme, and changing theme is only a matter of handing
- * [AppTheme] different tokens.
+ * The whole demo. It starts in the device's theme. Changing theme, or the entire design system, is
+ * only a matter of handing [AppTheme] a different stylesheet.
  */
 @Composable
 fun SampleApp(
@@ -28,19 +32,30 @@ fun SampleApp(
   var isDark by rememberSaveable {
     mutableStateOf(systemIsDark)
   }
-  val colors = remember(isDark) {
-    if (isDark) DarkColors() else LightColors()
+  var usePoster by rememberSaveable {
+    mutableStateOf(false)
+  }
+  val stylesheet = remember(isDark, usePoster) {
+    if (usePoster) posterStylesheet(isDark) else originalStylesheet(isDark)
   }
   LaunchedEffect(isDark) {
     onThemeChange(isDark)
   }
 
-  AppTheme(colors = colors) {
+  AppTheme(stylesheet = stylesheet) {
     PlanDinnerScreen(
       isDark = isDark,
       onDarkChange = { isDark = it },
+      usePoster = usePoster,
+      onPosterChange = { usePoster = it },
       onSave = onSave,
       onCancel = onCancel,
     )
   }
 }
+
+private fun originalStylesheet(isDark: Boolean): Stylesheet = Stylesheet(
+  colors = if (isDark) DarkColors() else LightColors(),
+  dimensions = DefaultDimensions,
+  typography = Typography.Default,
+)
