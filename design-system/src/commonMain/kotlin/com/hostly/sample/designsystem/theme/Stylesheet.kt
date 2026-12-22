@@ -9,12 +9,14 @@ import com.hostly.sample.designsystem.styles.ButtonType
 import com.hostly.sample.designsystem.styles.CheckboxStyle
 import com.hostly.sample.designsystem.styles.LabelType
 import com.hostly.sample.designsystem.styles.RowStyle
+import com.hostly.sample.designsystem.styles.SwitchStyle
 import com.hostly.sample.designsystem.styles.TextFieldStyle
 import com.hostly.sample.designsystem.styles.inputs.ButtonStyleInputs
 import com.hostly.sample.designsystem.theme.mappings.mapButtonStyle
 import com.hostly.sample.designsystem.theme.mappings.mapCheckboxStyle
 import com.hostly.sample.designsystem.theme.mappings.mapLabelStyle
 import com.hostly.sample.designsystem.theme.mappings.mapRowStyle
+import com.hostly.sample.designsystem.theme.mappings.mapSwitchStyle
 import com.hostly.sample.designsystem.theme.mappings.mapTextFieldStyle
 import com.hostly.sample.designsystem.tokens.ColorTokens
 import com.hostly.sample.designsystem.tokens.DimensionTokens
@@ -36,6 +38,7 @@ class Stylesheet(
   private val buttonStyles: LazyMap<ButtonStyleInputs, ButtonStyle> = lazyMap(::mapButtonStyle)
   val checkboxStyle: CheckboxStyle by lazyStyle(::mapCheckboxStyle)
   val rowStyle: RowStyle by lazyStyle(::mapRowStyle)
+  val switchStyle: SwitchStyle by lazyStyle(::mapSwitchStyle)
   val textFieldStyle: TextFieldStyle by lazyStyle(::mapTextFieldStyle)
 
   /**

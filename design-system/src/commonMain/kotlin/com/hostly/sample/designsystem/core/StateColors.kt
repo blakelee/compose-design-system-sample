@@ -108,7 +108,7 @@ class StateColors private constructor(
   override fun hashCode(): Int = 31 * normal.hashCode() + rules.hashCode()
 
   companion object {
-    /** No color in any state. See [com.hostly.sample.designsystem.modifiers.colorTransition]. */
+    /** No color in any state. See [com.hostly.sample.designsystem.animation.colorTransition]. */
     val None = StateColors(Color.Unspecified)
   }
 }

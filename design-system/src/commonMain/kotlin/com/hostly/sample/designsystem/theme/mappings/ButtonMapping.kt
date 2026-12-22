@@ -50,10 +50,13 @@ internal fun mapButtonStyle(
   }
 
   val textColors = when (inputs.type) {
-    ButtonType.Accent,
-    ButtonType.Primary,
-    -> StateColors(
+    ButtonType.Accent -> StateColors(
       normal = colors.textOnAccent,
+      disabled = colors.textDisabled,
+    )
+
+    ButtonType.Primary -> StateColors(
+      normal = colors.textOnPrimary,
       disabled = colors.textDisabled,
     )
 
@@ -65,10 +68,8 @@ internal fun mapButtonStyle(
 
   // The ring sits inside the button, so on a filled button it has to contrast with the fill.
   val focusRingColor = when (inputs.type) {
-    ButtonType.Accent,
-    ButtonType.Primary,
-    -> colors.textOnAccent
-
+    ButtonType.Accent -> colors.textOnAccent
+    ButtonType.Primary -> colors.textOnPrimary
     ButtonType.Ghost -> colors.borderFocus
   }
 

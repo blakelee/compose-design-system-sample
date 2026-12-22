@@ -2,6 +2,7 @@ package com.hostly.sample.designsystem
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
+import com.hostly.sample.designsystem.core.States.Checked
 import com.hostly.sample.designsystem.core.States.Disabled
 import com.hostly.sample.designsystem.core.States.Enabled
 import com.hostly.sample.designsystem.core.States.Error
@@ -103,6 +104,15 @@ class MappingTest {
         textAlign = TextAlign.Center,
       ),
       actual = style,
+    )
+  }
+
+  @Test
+  fun `a checked row still shows keyboard focus`() {
+    val border = stylesheet.rowStyle.background.borderColor
+    assertEquals(
+      expected = stylesheet.colors.borderFocus,
+      actual = border.colorFor(Enabled, Checked, Focused),
     )
   }
 }

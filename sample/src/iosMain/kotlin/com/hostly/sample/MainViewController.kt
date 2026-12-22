@@ -1,8 +1,6 @@
 package com.hostly.sample
 
 import androidx.compose.ui.window.ComposeUIViewController
-import com.hostly.sample.designsystem.theme.AppTheme
-import com.hostly.sample.screens.PlanDinnerScreen
 import platform.UIKit.UIViewController
 
 /**
@@ -10,10 +8,8 @@ import platform.UIKit.UIViewController
  */
 @Suppress("FunctionName", "unused")
 fun MainViewController(): UIViewController = ComposeUIViewController {
-  AppTheme {
-    PlanDinnerScreen(
-      onSave = {},
-      onCancel = {},
-    )
-  }
+  SampleApp(
+    onSave = {},
+    onCancel = {},
+  )
 }

@@ -24,10 +24,14 @@ import androidx.compose.ui.unit.dp
 import com.hostly.sample.designsystem.components.Button
 import com.hostly.sample.designsystem.components.RowItem
 import com.hostly.sample.designsystem.components.RowTrailingAccessory
+import com.hostly.sample.designsystem.components.Switch
 import com.hostly.sample.designsystem.components.TextField
 import com.hostly.sample.designsystem.styles.ButtonSize
 import com.hostly.sample.designsystem.styles.ButtonType
 import com.hostly.sample.designsystem.theme.AppTheme
+import com.hostly.sample.designsystem.tokens.ColorTokens
+import com.hostly.sample.designsystem.tokens.DarkColors
+import com.hostly.sample.designsystem.tokens.LightColors
 import kotlin.test.Test
 
 /**
@@ -166,6 +170,69 @@ class ComponentScreenshotTest {
     assertScreenshot("large_text")
   }
 
+  @Test
+  fun darkTheme() = runComposeUiTest {
+    setContent {
+      Gallery(colors = DarkColors()) {
+        ButtonType.entries.forEach { type ->
+          Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            Button(
+              text = type.name,
+              onClick = {},
+              style = AppTheme.stylesheet.buttonStyle(type),
+            )
+            Button(
+              text = "Off",
+              onClick = {},
+              style = AppTheme.stylesheet.buttonStyle(type),
+              enabled = false,
+            )
+          }
+        }
+        RowsContent()
+        TextField(
+          value = "Taco night",
+          onValueChange = {},
+          label = "Event name",
+        )
+        TextField(
+          value = "A very long name that goes on",
+          onValueChange = {},
+          label = "Event name",
+          error = "Keep it under 20 characters",
+        )
+      }
+    }
+    assertScreenshot("dark_theme")
+  }
+
+  @Test
+  fun switches() = runComposeUiTest {
+    setContent {
+      Gallery {
+        listOf(true, false).forEach { enabled ->
+          Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            listOf(false, true).forEach { checked ->
+              Switch(
+                checked = checked,
+                onCheckedChange = {},
+                enabled = enabled,
+              )
+            }
+          }
+        }
+        RowItem(
+          title = "Dark theme",
+          trailing = RowTrailingAccessory.Switch(
+            checked = true,
+            onCheckedChange = {},
+          ),
+        )
+      }
+    }
+    assertScreenshot("switches")
+  }
+
   @Composable
   private fun RowsContent() {
     Column {
@@ -202,8 +269,11 @@ class ComponentScreenshotTest {
   }
 
   @Composable
-  private fun Gallery(content: @Composable () -> Unit) {
-    AppTheme {
+  private fun Gallery(
+    colors: ColorTokens = LightColors(),
+    content: @Composable () -> Unit,
+  ) {
+    AppTheme(colors = colors) {
       Column(
         modifier = Modifier
           .testTag(ScreenshotTag)

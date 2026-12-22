@@ -4,7 +4,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.paint
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
@@ -12,6 +12,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import com.hostly.sample.designsystem.animation.animateColorByState
 import com.hostly.sample.designsystem.core.StateColors
 import com.hostly.sample.designsystem.indication.VisualIndicationState
 
@@ -29,6 +30,8 @@ fun Icon(
   indicationState: VisualIndicationState,
   modifier: Modifier = Modifier,
 ) {
+  val painter = rememberVectorPainter(imageVector)
+  val tint = animateColorByState(tints, indicationState)
   val semantics = if (contentDescription != null) {
     Modifier.semantics {
       this.role = Role.Image
@@ -40,10 +43,14 @@ fun Icon(
   Box(
     modifier = modifier
       .size(imageVector.defaultWidth, imageVector.defaultHeight)
-      .paint(
-        painter = rememberVectorPainter(imageVector),
-        colorFilter = ColorFilter.tint(tints.colorFor(indicationState.stateMask)),
-      )
+      .drawBehind {
+        with(painter) {
+          draw(
+            size = size,
+            colorFilter = ColorFilter.tint(tint.value),
+          )
+        }
+      }
       .then(semantics),
   )
 }

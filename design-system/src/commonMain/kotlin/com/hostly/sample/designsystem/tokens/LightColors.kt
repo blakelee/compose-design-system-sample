@@ -11,6 +11,7 @@ class LightColors(
   override val textSecondary = Primitives.Gray500
   override val textDisabled = Primitives.Gray300
   override val textOnAccent = Primitives.White
+  override val textOnPrimary = Primitives.White
   override val textAccent = accent.c500
   override val textDanger = Primitives.Red600
 
@@ -28,6 +29,9 @@ class LightColors(
 
   override val surfaceSecondaryHover = Primitives.Gray100
   override val surfaceSecondaryPressed = Primitives.Gray200
+
+  override val surfaceSwitchOff = Primitives.Gray300
+  override val surfaceSwitchThumb = Primitives.White
 
   override val borderPrimary = Primitives.Gray200
   override val borderFocus = accent.c500

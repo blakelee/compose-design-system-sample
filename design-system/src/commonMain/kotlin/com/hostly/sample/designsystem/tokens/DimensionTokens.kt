@@ -32,4 +32,7 @@ interface DimensionTokens {
   val rowMinHeight: Dp
   val textFieldMinHeight: Dp
   val checkboxSize: Dp
+  val switchWidth: Dp
+  val switchHeight: Dp
+  val switchThumbSize: Dp
 }

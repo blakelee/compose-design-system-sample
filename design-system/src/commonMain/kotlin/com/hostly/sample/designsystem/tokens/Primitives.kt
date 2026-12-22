@@ -36,9 +36,15 @@ object Primitives {
 
   val Red50 = Color(0xFFFFF4F3)
   val Red100 = Color(0xFFFFDCD8)
+  val Red200 = Color(0xFFFFB8B0)
+  val Red300 = Color(0xFFFF9188)
+  val Red400 = Color(0xFFF76455)
   val Red500 = Color(0xFFE5382B)
   val Red600 = Color(0xFFC0261B)
   val Red700 = Color(0xFF951C13)
+  val Red800 = Color(0xFF66130D)
+  val Red900 = Color(0xFF360906)
+  val Red950 = Color(0xFF140202)
 
   val White = Color(0xFFFFFFFF)
 }

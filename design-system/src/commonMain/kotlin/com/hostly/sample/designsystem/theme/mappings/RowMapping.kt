@@ -3,9 +3,11 @@ package com.hostly.sample.designsystem.theme.mappings
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.ui.graphics.Color
 import com.hostly.sample.designsystem.core.StateColors
+import com.hostly.sample.designsystem.core.States
 import com.hostly.sample.designsystem.styles.RectangleStyle
 import com.hostly.sample.designsystem.styles.RowLayoutStyle
 import com.hostly.sample.designsystem.styles.RowStyle
+import com.hostly.sample.designsystem.styles.SwitchStyle
 import com.hostly.sample.designsystem.theme.Stylesheet
 
 internal fun mapRowStyle(stylesheet: Stylesheet): RowStyle {
@@ -32,9 +34,11 @@ internal fun mapRowStyle(stylesheet: Stylesheet): RowStyle {
         pressedChecked = colors.surfaceSecondaryPressed,
         disabled = Color.Unspecified,
       ),
-      borderColor = StateColors(
-        normal = Color.Unspecified,
-        focused = colors.borderFocus,
+      // The row owns the focus ring, checked or not. It steps aside while a pointer is over it.
+      borderColor = StateColors(Color.Unspecified).withRule(
+        color = colors.borderFocus,
+        require = States.Focused,
+        forbid = States.mask(States.Disabled, States.Hovered),
       ),
       borderWidth = dimensions.borderWidthFocused,
     ),
@@ -46,11 +50,16 @@ internal fun mapRowStyle(stylesheet: Stylesheet): RowStyle {
       ),
       accessorySpacing = dimensions.spacing150,
     ),
-    // Reuse the checkbox style, so the checkbox in a row is the same checkbox as everywhere else.
+    // Reuse the real styles, so the checkbox in a row is the same checkbox as everywhere else.
     checkboxStyle = stylesheet.checkboxStyle,
+    switchStyle = stylesheet.switchStyle.withoutFocusRing(),
     chevronColors = StateColors(
       normal = colors.textSecondary,
       disabled = colors.textDisabled,
     ),
   )
 }
+
+private fun SwitchStyle.withoutFocusRing(): SwitchStyle = copy(
+  track = track.copy(borderColor = StateColors.None),
+)

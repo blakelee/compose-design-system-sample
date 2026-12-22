@@ -2,10 +2,8 @@ package com.hostly.sample
 
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.runComposeUiTest
-import com.hostly.sample.designsystem.theme.AppTheme
 import com.hostly.sample.robots.planDinner
 import com.hostly.sample.screens.PlanDinnerResult
-import com.hostly.sample.screens.PlanDinnerScreen
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -19,12 +17,10 @@ class PlanDinnerScreenTest {
   fun saving_a_named_dinner_without_plus_ones() = runComposeUiTest {
     var saved: PlanDinnerResult? = null
     setContent {
-      AppTheme {
-        PlanDinnerScreen(
-          onSave = { saved = it },
-          onCancel = {},
-        )
-      }
+      SampleApp(
+        onSave = { saved = it },
+        onCancel = {},
+      )
     }
 
     planDinner {
@@ -50,12 +46,10 @@ class PlanDinnerScreenTest {
   fun a_name_that_is_too_long_cannot_be_saved() = runComposeUiTest {
     var saved: PlanDinnerResult? = null
     setContent {
-      AppTheme {
-        PlanDinnerScreen(
-          onSave = { saved = it },
-          onCancel = {},
-        )
-      }
+      SampleApp(
+        onSave = { saved = it },
+        onCancel = {},
+      )
     }
 
     planDinner {
@@ -65,5 +59,23 @@ class PlanDinnerScreenTest {
     }
 
     assertNull(saved)
+  }
+
+  @Test
+  fun changing_theme_keeps_what_you_typed() = runComposeUiTest {
+    setContent {
+      SampleApp(
+        onSave = {},
+        onCancel = {},
+      )
+    }
+
+    planDinner {
+      enterName("Taco night")
+      val wasDark = isDark()
+      toggleDarkTheme()
+      seeDarkTheme(!wasDark)
+      seeName("Taco night")
+    }
   }
 }

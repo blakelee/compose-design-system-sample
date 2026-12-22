@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -17,6 +18,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import com.hostly.sample.designsystem.animation.animateColorByState
 import com.hostly.sample.designsystem.indication.VisualIndicationState
 import com.hostly.sample.designsystem.indication.rememberVisualIndicationState
 import com.hostly.sample.designsystem.modifiers.background
@@ -50,7 +52,9 @@ fun TextField(
     isEnabled = enabled,
     isError = error != null,
   )
-  val stateMask = indicationState.stateMask
+  // BasicTextField only takes its color through the text style, so this one does recompose while
+  // it animates.
+  val textColor by animateColorByState(style.textColors, indicationState)
 
   BasicTextField(
     value = value,
@@ -58,7 +62,7 @@ fun TextField(
     modifier = modifier.testTag(testTag),
     enabled = enabled,
     singleLine = true,
-    textStyle = style.textStyle.withColor(style.textColors.colorFor(stateMask)),
+    textStyle = style.textStyle.withColor(textColor),
     interactionSource = interactionSource,
     cursorBrush = SolidColor(AppTheme.stylesheet.colors.borderFocus),
     decorationBox = { innerTextField ->

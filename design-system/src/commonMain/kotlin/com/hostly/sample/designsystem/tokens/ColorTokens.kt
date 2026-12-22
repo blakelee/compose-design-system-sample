@@ -12,6 +12,7 @@ interface ColorTokens {
   val textSecondary: Color
   val textDisabled: Color
   val textOnAccent: Color
+  val textOnPrimary: Color
   val textAccent: Color
   val textDanger: Color
 
@@ -29,6 +30,9 @@ interface ColorTokens {
 
   val surfaceSecondaryHover: Color
   val surfaceSecondaryPressed: Color
+
+  val surfaceSwitchOff: Color
+  val surfaceSwitchThumb: Color
 
   val borderPrimary: Color
   val borderFocus: Color

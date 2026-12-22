@@ -1,10 +1,8 @@
 package com.hostly.sample.screens
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
@@ -18,6 +16,7 @@ import com.hostly.sample.designsystem.components.Button
 import com.hostly.sample.designsystem.components.Label
 import com.hostly.sample.designsystem.components.RowItem
 import com.hostly.sample.designsystem.components.RowTrailingAccessory
+import com.hostly.sample.designsystem.components.Screen
 import com.hostly.sample.designsystem.components.TextField
 import com.hostly.sample.designsystem.modifiers.background
 import com.hostly.sample.designsystem.styles.ButtonType
@@ -32,6 +31,8 @@ const val MaxNameLength = 40
  */
 @Composable
 fun PlanDinnerScreen(
+  isDark: Boolean,
+  onDarkChange: (Boolean) -> Unit,
   onSave: (PlanDinnerResult) -> Unit,
   onCancel: () -> Unit,
   modifier: Modifier = Modifier,
@@ -53,85 +54,92 @@ fun PlanDinnerScreen(
     val stylesheet = AppTheme.stylesheet
     val spacing = stylesheet.dimensions
 
-    Column(
-      modifier = modifier
-        .fillMaxSize()
-        .background(stylesheet.colors.surfaceBackground)
-        .padding(spacing.spacing300),
-      verticalArrangement = Arrangement.spacedBy(spacing.spacing300),
-    ) {
-      Row(
-        horizontalArrangement = Arrangement.spacedBy(spacing.spacing150),
-        verticalAlignment = Alignment.CenterVertically,
+    Screen(modifier = modifier) {
+      Column(
+        modifier = Modifier.padding(spacing.spacing300),
+        verticalArrangement = Arrangement.spacedBy(spacing.spacing300),
       ) {
-        Label(
-          text = "Plan a dinner",
-          style = stylesheet.labelStyle(LabelType.HeadingLarge),
+        Row(
+          horizontalArrangement = Arrangement.spacedBy(spacing.spacing150),
+          verticalAlignment = Alignment.CenterVertically,
+        ) {
+          Label(
+            text = "Plan a dinner",
+            style = stylesheet.labelStyle(LabelType.HeadingLarge),
+          )
+          CountBadge(text = "3 going")
+        }
+
+        TextField(
+          value = name,
+          onValueChange = { name = it },
+          label = "Event name",
+          modifier = Modifier.fillMaxWidth(),
+          error = nameError,
         )
-        CountBadge(text = "3 going")
-      }
 
-      TextField(
-        value = name,
-        onValueChange = { name = it },
-        label = "Event name",
-        modifier = Modifier.fillMaxWidth(),
-        error = nameError,
-      )
+        // Rows sit with no gap between them.
+        Column {
+          RowItem(
+            title = "Allow plus-ones",
+            trailing = RowTrailingAccessory.Checkbox(
+              checked = allowPlusOnes,
+              onCheckedChange = { allowPlusOnes = it },
+            ),
+          )
+          RowItem(
+            title = "Date",
+            trailing = RowTrailingAccessory.Value("Sat, Mar 14"),
+          )
+          RowItem(
+            title = "Location",
+            trailing = RowTrailingAccessory.Navigation,
+            onClick = {},
+          )
+        }
 
-      // Rows sit with no gap between them.
-      Column {
+        Row(
+          horizontalArrangement = Arrangement.spacedBy(spacing.spacing200),
+        ) {
+          Button(
+            text = "Cancel",
+            onClick = onCancel,
+            modifier = Modifier.weight(1f),
+            style = stylesheet.buttonStyle(ButtonType.Ghost),
+          )
+          Button(
+            text = "Save",
+            onClick = {
+              onSave(
+                PlanDinnerResult(
+                  name = name.trim(),
+                  allowPlusOnes = allowPlusOnes,
+                ),
+              )
+            },
+            modifier = Modifier.weight(1f),
+            style = stylesheet.buttonStyle(ButtonType.Accent),
+            enabled = canSave,
+          )
+        }
+
         RowItem(
-          title = "Allow plus-ones",
-          trailing = RowTrailingAccessory.Checkbox(
-            checked = allowPlusOnes,
-            onCheckedChange = { allowPlusOnes = it },
+          title = "Dark theme",
+          trailing = RowTrailingAccessory.Switch(
+            checked = isDark,
+            onCheckedChange = onDarkChange,
           ),
         )
-        RowItem(
-          title = "Date",
-          trailing = RowTrailingAccessory.Value("Sat, Mar 14"),
-        )
-        RowItem(
-          title = "Location",
-          trailing = RowTrailingAccessory.Navigation,
-          onClick = {},
-        )
-      }
 
-      Row(
-        horizontalArrangement = Arrangement.spacedBy(spacing.spacing200),
-      ) {
-        Button(
-          text = "Cancel",
-          onClick = onCancel,
-          modifier = Modifier.weight(1f),
-          style = stylesheet.buttonStyle(ButtonType.Ghost),
-        )
-        Button(
-          text = "Save",
-          onClick = {
-            onSave(
-              PlanDinnerResult(
-                name = name.trim(),
-                allowPlusOnes = allowPlusOnes,
-              ),
-            )
+        Label(
+          text = "Everything on this screen comes from one stylesheet.",
+          modifier = Modifier.fillMaxWidth(),
+          style = stylesheet.labelStyle(LabelType.ParagraphSmall) {
+            secondary()
+            center()
           },
-          modifier = Modifier.weight(1f),
-          style = stylesheet.buttonStyle(ButtonType.Accent),
-          enabled = canSave,
         )
       }
-
-      Label(
-        text = "Everything on this screen comes from one stylesheet.",
-        modifier = Modifier.fillMaxWidth(),
-        style = stylesheet.labelStyle(LabelType.ParagraphSmall) {
-          secondary()
-          center()
-        },
-      )
     }
   }
 }

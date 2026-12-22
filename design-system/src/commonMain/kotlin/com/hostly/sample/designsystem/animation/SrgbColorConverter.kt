@@ -1,4 +1,4 @@
-package com.hostly.sample.designsystem.modifiers
+package com.hostly.sample.designsystem.animation
 
 import androidx.compose.animation.VectorConverter
 import androidx.compose.animation.core.AnimationVector4D

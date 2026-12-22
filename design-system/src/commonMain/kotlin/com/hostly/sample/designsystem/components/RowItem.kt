@@ -27,10 +27,21 @@ import com.hostly.sample.designsystem.theme.withColor
  * its own style, so the checkbox at the end of a row is the real checkbox.
  */
 sealed interface RowTrailingAccessory {
+  /** An accessory with an on and off state. The whole row toggles it. */
+  sealed interface Toggle : RowTrailingAccessory {
+    val checked: Boolean
+    val onCheckedChange: (Boolean) -> Unit
+  }
+
   data class Checkbox(
-    val checked: Boolean,
-    val onCheckedChange: (Boolean) -> Unit,
-  ) : RowTrailingAccessory
+    override val checked: Boolean,
+    override val onCheckedChange: (Boolean) -> Unit,
+  ) : Toggle
+
+  data class Switch(
+    override val checked: Boolean,
+    override val onCheckedChange: (Boolean) -> Unit,
+  ) : Toggle
 
   data class Value(
     val text: String,
@@ -41,8 +52,8 @@ sealed interface RowTrailingAccessory {
 }
 
 /**
- * A row with a title and an optional trailing accessory. A checkbox row toggles as a whole, and
- * announces itself as a checkbox.
+ * A row with a title and an optional trailing accessory. A checkbox or switch row toggles as a
+ * whole, and announces itself as a checkbox or a switch.
  */
 @Composable
 fun RowItem(
@@ -56,21 +67,24 @@ fun RowItem(
   val interactionSource = remember {
     MutableInteractionSource()
   }
-  val checkbox = trailing as? RowTrailingAccessory.Checkbox
+  val toggle = trailing as? RowTrailingAccessory.Toggle
   val indicationState = rememberVisualIndicationState(
     interactionSource = interactionSource,
     isEnabled = enabled,
-    isChecked = checkbox?.checked == true,
+    isChecked = toggle?.checked == true,
   )
 
   val interaction = when {
-    checkbox != null -> Modifier.toggleable(
-      value = checkbox.checked,
+    toggle != null -> Modifier.toggleable(
+      value = toggle.checked,
       interactionSource = interactionSource,
       indication = null,
       enabled = enabled,
-      role = Role.Checkbox,
-      onValueChange = checkbox.onCheckedChange,
+      role = when (toggle) {
+        is RowTrailingAccessory.Checkbox -> Role.Checkbox
+        is RowTrailingAccessory.Switch -> Role.Switch
+      },
+      onValueChange = toggle.onCheckedChange,
     )
 
     onClick != null -> Modifier.clickable(
@@ -119,6 +133,12 @@ private fun TrailingAccessory(
   when (accessory) {
     is RowTrailingAccessory.Checkbox -> CheckboxBox(
       style = style.checkboxStyle,
+      indicationState = indicationState,
+    )
+
+    is RowTrailingAccessory.Switch -> SwitchTrack(
+      checked = accessory.checked,
+      style = style.switchStyle,
       indicationState = indicationState,
     )
 

@@ -24,7 +24,9 @@ This is a reference project, not a library. It is a cut-down version of the idea
 | `StateColors`: ordered rules over bit-flag states | [`core/StateColors.kt`](design-system/src/commonMain/kotlin/com/hostly/sample/designsystem/core/StateColors.kt) |
 | `VisualIndicationState`: interactions plus enabled, checked, error | [`indication/`](design-system/src/commonMain/kotlin/com/hostly/sample/designsystem/indication/VisualIndicationState.kt) |
 | `RectangleStyle` and `BackgroundStyle`: fill, border and focus ring | [`styles/`](design-system/src/commonMain/kotlin/com/hostly/sample/designsystem/styles) |
-| One draw node for fill and border, animated without a grey flash | [`modifiers/`](design-system/src/commonMain/kotlin/com/hostly/sample/designsystem/modifiers) |
+| One draw node for fill and border | [`modifiers/`](design-system/src/commonMain/kotlin/com/hostly/sample/designsystem/modifiers) |
+| `animateColorByState`: colors fade on a state or theme change, without a grey flash | [`animation/`](design-system/src/commonMain/kotlin/com/hostly/sample/designsystem/animation) |
+| A dark theme that is only new token values | [`tokens/DarkColors.kt`](design-system/src/commonMain/kotlin/com/hostly/sample/designsystem/tokens/DarkColors.kt) |
 | Components on `BasicText` and `BasicTextField`, no Material | [`components/`](design-system/src/commonMain/kotlin/com/hostly/sample/designsystem/components) |
 | Row accessories as a sealed menu | [`components/RowItem.kt`](design-system/src/commonMain/kotlin/com/hostly/sample/designsystem/components/RowItem.kt) |
 | A feature's own stylesheet, built from the main one | [`BadgeStylesheet.kt`](sample/src/commonMain/kotlin/com/hostly/sample/screens/BadgeStylesheet.kt) |
@@ -44,8 +46,8 @@ Nothing in `design-system` imports Material.
 ./gradlew :design-system:jvmTest :sample:jvmTest
 ```
 
-- **Unit tests** in `commonTest` pin the rules: the `StateColors` order, that each style is built once, mapping decisions like "a disabled primary button uses the disabled surface", and the color transition that prevents the grey flash.
-- **Screenshot tests** in `design-system/src/jvmTest` render every component variant, including right to left and large text, and compare with the images in [`src/jvmTest/screenshots`](design-system/src/jvmTest/screenshots). Record new ones with `-Precord`. Fonts render a little differently on each OS, so record on the machine that checks them.
+- **Unit tests** in `commonTest` pin the rules: the `StateColors` order, that each style is built once, mapping decisions like "a disabled primary button uses the disabled surface", the color transition that prevents the grey flash, and readable text contrast in both themes.
+- **Screenshot tests** in `design-system/src/jvmTest` render every component variant, including dark theme, right to left and large text, and compare with the images in [`src/jvmTest/screenshots`](design-system/src/jvmTest/screenshots). Record new ones with `-Precord`. Fonts render a little differently on each OS, so record on the machine that checks them.
 - **Robot tests** in `sample/src/jvmTest` drive the screen the way a person would. The finders lean on the design system: buttons are clickable nodes with text, and text fields tag themselves.
 
 ```kotlin

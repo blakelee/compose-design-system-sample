@@ -10,7 +10,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.isSpecified
+import com.hostly.sample.designsystem.animation.animateColorByState
 import com.hostly.sample.designsystem.indication.VisualIndicationState
 import com.hostly.sample.designsystem.modifiers.background
 import com.hostly.sample.designsystem.styles.CheckboxStyle
@@ -24,14 +24,15 @@ internal fun CheckboxBox(
   indicationState: VisualIndicationState,
   modifier: Modifier = Modifier,
 ) {
+  val checkColor = animateColorByState(style.checkColors, indicationState)
   Box(
     modifier = modifier
       .size(style.size)
       .background(style.box, indicationState),
   ) {
     Canvas(modifier = Modifier.fillMaxSize()) {
-      val color = style.checkColors.colorFor(indicationState.stateMask)
-      if (color.isSpecified) {
+      val color = checkColor.value
+      if (color.alpha > 0f) {
         val check = Path().apply {
           moveTo(size.width * 0.25f, size.height * 0.52f)
           lineTo(size.width * 0.43f, size.height * 0.70f)

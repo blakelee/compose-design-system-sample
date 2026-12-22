@@ -25,4 +25,7 @@ object DefaultDimensions : DimensionTokens {
   override val rowMinHeight = 56.dp
   override val textFieldMinHeight = 48.dp
   override val checkboxSize = 20.dp
+  override val switchWidth = 32.dp
+  override val switchHeight = 18.dp
+  override val switchThumbSize = 14.dp
 }

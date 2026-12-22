@@ -1,11 +1,14 @@
 package com.hostly.sample.robots
 
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
@@ -26,6 +29,30 @@ class PlanDinnerRobot(
 
   fun togglePlusOnes() {
     test.onNodeWithText("Allow plus-ones").performClick()
+  }
+
+  fun toggleDarkTheme() {
+    test.onNodeWithText("Dark theme").performClick()
+  }
+
+  fun isDark(): Boolean {
+    val state = test.onNodeWithText("Dark theme")
+      .fetchSemanticsNode()
+      .config[SemanticsProperties.ToggleableState]
+    return state == ToggleableState.On
+  }
+
+  fun seeDarkTheme(dark: Boolean) {
+    val row = test.onNodeWithText("Dark theme")
+    if (dark) {
+      row.assertIsOn()
+    } else {
+      row.assertIsOff()
+    }
+  }
+
+  fun seeName(name: String) {
+    test.onTextField().assertTextContains(name)
   }
 
   fun tapSave() {
