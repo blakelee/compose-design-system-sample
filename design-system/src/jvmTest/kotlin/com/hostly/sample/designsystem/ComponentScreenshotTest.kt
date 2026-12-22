@@ -17,6 +17,10 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.isToggleable
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.runComposeUiTest
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
@@ -206,6 +210,65 @@ class ComponentScreenshotTest {
       }
     }
     assertScreenshot("dark_theme")
+  }
+
+  @Test
+  fun pressedRow() = assertPressedRow(
+    colors = LightColors(),
+    name = "row_pressed",
+  )
+
+  @Test
+  fun pressedRowDark() = assertPressedRow(
+    colors = DarkColors(),
+    name = "row_pressed_dark",
+  )
+
+  /**
+   * Holds a finger on every row at once, so each accessory is seen on the pressed fill.
+   */
+  private fun assertPressedRow(
+    colors: ColorTokens,
+    name: String,
+  ) = runComposeUiTest {
+    setContent {
+      Gallery(colors = colors) {
+        Column {
+          listOf(false, true).forEach { checked ->
+            RowItem(
+              title = "Checkbox $checked",
+              trailing = RowTrailingAccessory.Checkbox(
+                checked = checked,
+                onCheckedChange = {},
+              ),
+            )
+            RowItem(
+              title = "Switch $checked",
+              trailing = RowTrailingAccessory.Switch(
+                checked = checked,
+                onCheckedChange = {},
+              ),
+            )
+          }
+          RowItem(
+            title = "Navigation",
+            trailing = RowTrailingAccessory.Navigation,
+            onClick = {},
+          )
+        }
+      }
+    }
+    val rows = onAllNodes(hasClickAction() or isToggleable())
+    val centers = rows.fetchSemanticsNodes().map { node ->
+      node.boundsInRoot.center
+    }
+    onRoot().performTouchInput {
+      centers.forEachIndexed { pointer, center ->
+        down(pointer, center)
+      }
+    }
+    mainClock.advanceTimeBy(500)
+    assertScreenshot(name)
   }
 
   /**

@@ -22,6 +22,9 @@ internal fun mapCheckboxStyle(stylesheet: Stylesheet): CheckboxStyle {
       ),
       borderColor = StateColors(
         normal = colors.borderPrimary,
+        // Darker than at rest. A pressed row turns the same grey as the resting border, which would
+        // hide the box.
+        pressed = colors.textSecondary,
         hovered = colors.textSecondary,
         focused = colors.borderFocus,
         checked = Color.Unspecified,

@@ -19,6 +19,9 @@ internal fun mapSwitchStyle(stylesheet: Stylesheet): SwitchStyle {
     track = RectangleStyle.pill(
       color = StateColors(
         normal = colors.surfaceSwitchOff,
+        // Darker than at rest, so the track stands out on a pressed row.
+        pressed = colors.textSecondary,
+        hovered = colors.textSecondary,
         disabled = colors.surfacePrimaryDisabled,
         checked = colors.surfaceAccent,
         pressedChecked = colors.surfaceAccentPressed,
