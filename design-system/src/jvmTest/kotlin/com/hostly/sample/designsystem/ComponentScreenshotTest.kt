@@ -22,10 +22,12 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.hostly.sample.designsystem.components.Button
+import com.hostly.sample.designsystem.components.CheckboxBox
 import com.hostly.sample.designsystem.components.RowItem
 import com.hostly.sample.designsystem.components.RowTrailingAccessory
 import com.hostly.sample.designsystem.components.Switch
 import com.hostly.sample.designsystem.components.TextField
+import com.hostly.sample.designsystem.indication.VisualIndicationState
 import com.hostly.sample.designsystem.styles.ButtonSize
 import com.hostly.sample.designsystem.styles.ButtonType
 import com.hostly.sample.designsystem.theme.AppTheme
@@ -206,6 +208,33 @@ class ComponentScreenshotTest {
     assertScreenshot("dark_theme")
   }
 
+  /**
+   * Off above, on below, in each state: resting, hovered, pressed, focused, disabled.
+   */
+  @Test
+  fun checkboxes() = runComposeUiTest {
+    setContent {
+      Gallery {
+        listOf(false, true).forEach { checked ->
+          Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            CheckboxStates.forEach { applyState ->
+              CheckboxBox(
+                style = AppTheme.stylesheet.checkboxStyle,
+                indicationState = remember {
+                  VisualIndicationState().apply {
+                    isChecked = checked
+                    applyState()
+                  }
+                },
+              )
+            }
+          }
+        }
+      }
+    }
+    assertScreenshot("checkboxes")
+  }
+
   @Test
   fun switches() = runComposeUiTest {
     setContent {
@@ -285,5 +314,15 @@ class ComponentScreenshotTest {
         content()
       }
     }
+  }
+
+  private companion object {
+    val CheckboxStates = listOf<VisualIndicationState.() -> Unit>(
+      {},
+      { isHovered = true },
+      { isPressed = true },
+      { isFocused = true },
+      { isEnabled = false },
+    )
   }
 }

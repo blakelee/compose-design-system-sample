@@ -2,6 +2,7 @@ package com.hostly.sample.designsystem.theme.mappings
 
 import androidx.compose.ui.graphics.Color
 import com.hostly.sample.designsystem.core.StateColors
+import com.hostly.sample.designsystem.core.States
 import com.hostly.sample.designsystem.styles.CheckboxStyle
 import com.hostly.sample.designsystem.styles.RectangleStyle
 import com.hostly.sample.designsystem.theme.Stylesheet
@@ -30,9 +31,10 @@ internal fun mapCheckboxStyle(stylesheet: Stylesheet): CheckboxStyle {
       ),
       borderWidth = stylesheet.dimensions.borderWidthFocused,
     ),
-    checkColors = StateColors(
-      normal = Color.Unspecified,
-      checked = colors.textOnAccent,
+    // One rule for every checked state, so hovering or disabling the box never hides the check.
+    checkColors = StateColors(Color.Unspecified).withRule(
+      color = colors.textOnAccent,
+      require = States.Checked,
     ),
   )
 }

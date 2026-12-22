@@ -115,4 +115,19 @@ class MappingTest {
       actual = border.colorFor(Enabled, Checked, Focused),
     )
   }
+
+  @Test
+  fun `a checked box shows its check in every state`() {
+    val checkColors = stylesheet.checkboxStyle.checkColors
+    listOf(Enabled, Pressed, Hovered, Focused, Disabled).forEach { state ->
+      assertEquals(
+        expected = stylesheet.colors.textOnAccent,
+        actual = checkColors.colorFor(state, Checked),
+      )
+    }
+    assertEquals(
+      expected = Color.Unspecified,
+      actual = checkColors.colorFor(Enabled, Hovered),
+    )
+  }
 }

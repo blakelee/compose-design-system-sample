@@ -1,11 +1,9 @@
 package com.hostly.sample.designsystem.modifiers
 
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.inset
 import androidx.compose.ui.node.DrawModifierNode
 import androidx.compose.ui.node.ObserverModifierNode
 import androidx.compose.ui.node.invalidateDraw
@@ -76,19 +74,12 @@ internal class BackgroundNode(
       ceil(rectangle.borderWidth.toPx())
     }
     if (borderColor.alpha > 0f && borderWidthPx > 0f && size.minDimension > 0f) {
-      // Inset by half the stroke so the border sits inside the shape and is never clipped.
       val strokeWidth = min(borderWidthPx, ceil(size.minDimension / 2))
-      inset(strokeWidth / 2) {
-        val borderSize = Size(
-          width = this@draw.size.width - strokeWidth,
-          height = this@draw.size.height - strokeWidth,
-        )
-        drawOutline(
-          outline = shape.createOutline(borderSize, layoutDirection, this),
-          color = borderColor,
-          style = Stroke(width = strokeWidth),
-        )
-      }
+      drawOutline(
+        outline = borderOutline(shape, strokeWidth),
+        color = borderColor,
+        style = Stroke(width = strokeWidth),
+      )
     }
 
     drawContent()
