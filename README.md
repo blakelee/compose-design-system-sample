@@ -84,7 +84,7 @@ It has a limit. A stylesheet changes how a component looks, not how it's laid ou
 ```
 
 - **Unit tests** in `commonTest` pin the rules: the `StateColors` order, that a state you leave out never hides one you set, that each style is built once, mapping decisions like "a disabled primary button uses the disabled surface", the color transition that prevents the grey flash, and readable text contrast in both themes.
-- **Screenshot tests** in `design-system/src/jvmTest` render every component variant, including dark theme, right to left and large text, and compare with the images in [`src/jvmTest/screenshots`](design-system/src/jvmTest/screenshots). Record new ones with `-Precord`. Fonts render a little differently on each OS, so record on the machine that checks them.
+- **Screenshot tests** in `design-system/src/jvmTest` render every component variant, including dark theme, right to left and large text, and compare with the images in [`src/jvmTest/screenshots`](design-system/src/jvmTest/screenshots). Record new ones with `-Precord`. They use a font that ships with the tests, so any Mac gives the same image. Linux and Windows draw text differently, so record on a Mac.
 - **Robot tests** in `sample/src/jvmTest` drive the screen the way a person would. The finders lean on the design system: buttons are clickable nodes with text, and text fields tag themselves.
 
 ```kotlin

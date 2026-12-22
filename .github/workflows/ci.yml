@@ -14,11 +14,11 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
-    name: Tests, Android and iOS
-    # The screenshots were recorded on a Mac, and iOS only compiles on one.
+  test:
+    name: Tests
+    # The screenshots are recorded on a Mac, and Linux draws text differently.
     runs-on: macos-latest
-    timeout-minutes: 45
+    timeout-minutes: 20
 
     steps:
       - name: Check out
@@ -36,12 +36,6 @@ jobs:
       - name: Run the tests
         run: ./gradlew :design-system:jvmTest :sample:jvmTest --continue
 
-      - name: Build the Android app
-        run: ./gradlew :androidApp:assembleDebug
-
-      - name: Compile for iOS
-        run: ./gradlew :sample:compileKotlinIosSimulatorArm64
-
       - name: Keep the failed screenshots and reports
         if: failure()
         uses: actions/upload-artifact@v7
@@ -51,3 +45,45 @@ jobs:
             */build/reports/tests
             design-system/build/screenshot-failures
           if-no-files-found: ignore
+
+  android:
+    name: Android app
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Build the app
+        run: ./gradlew :androidApp:assembleDebug
+
+  ios:
+    name: iOS
+    runs-on: macos-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Compile
+        run: ./gradlew :sample:compileKotlinIosSimulatorArm64

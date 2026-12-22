@@ -407,7 +407,7 @@ class ComponentScreenshotTest {
   @Test
   fun dialog() = runComposeUiTest {
     setContent {
-      AppTheme {
+      AppTheme(typography = TestTypography) {
         Dialog(
           title = "Discard this dinner?",
           message = "Nothing you've added will be saved.",
@@ -462,7 +462,10 @@ class ComponentScreenshotTest {
     colors: ColorTokens = LightColors(),
     content: @Composable ColumnScope.() -> Unit,
   ) {
-    AppTheme(colors = colors) {
+    AppTheme(
+      colors = colors,
+      typography = TestTypography,
+    ) {
       Column(
         modifier = Modifier
           .testTag(ScreenshotTag)

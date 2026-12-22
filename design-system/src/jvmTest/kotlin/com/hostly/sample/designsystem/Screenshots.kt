@@ -18,8 +18,8 @@ private val GoldenDirectory = File("src/jvmTest/screenshots")
 /**
  * Captures the node with this [tag] and compares it with `src/jvmTest/screenshots/<name>.png`.
  *
- * Run `./gradlew :design-system:jvmTest -Precord` to write new goldens. Font rendering differs a
- * little between operating systems, so record goldens on the machine that checks them.
+ * Run `./gradlew :design-system:jvmTest -Precord` to write new goldens. Text is drawn with
+ * [TestTypography], so any Mac gives the same image.
  */
 @OptIn(ExperimentalTestApi::class)
 fun ComposeUiTest.assertScreenshot(
