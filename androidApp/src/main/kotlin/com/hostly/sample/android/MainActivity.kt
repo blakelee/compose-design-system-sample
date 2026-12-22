@@ -15,7 +15,6 @@ class MainActivity : ComponentActivity() {
     setContent {
       SampleApp(
         onSave = {},
-        onCancel = ::finish,
         onThemeChange = ::updateSystemBars,
       )
     }

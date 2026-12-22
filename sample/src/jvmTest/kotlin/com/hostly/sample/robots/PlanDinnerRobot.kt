@@ -12,6 +12,7 @@ import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
+import kotlin.test.assertEquals
 
 /**
  * Drives the plan-a-dinner screen. It exposes what a person does, not how nodes are found, so a
@@ -57,6 +58,16 @@ class PlanDinnerRobot(
 
   fun seeName(name: String) {
     test.onTextField().assertTextContains(name)
+  }
+
+  fun seeEmptyName() {
+    val name = test.onTextField()
+      .fetchSemanticsNode()
+      .config[SemanticsProperties.EditableText]
+    assertEquals(
+      expected = "",
+      actual = name.text,
+    )
   }
 
   fun tapSave() {

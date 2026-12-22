@@ -18,7 +18,6 @@ fun main() = application {
       onSave = { result ->
         println("Saved $result")
       },
-      onCancel = ::exitApplication,
     )
   }
 }

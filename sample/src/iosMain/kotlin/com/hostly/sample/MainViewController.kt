@@ -10,6 +10,5 @@ import platform.UIKit.UIViewController
 fun MainViewController(): UIViewController = ComposeUIViewController {
   SampleApp(
     onSave = {},
-    onCancel = {},
   )
 }

@@ -4,6 +4,8 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -25,7 +27,6 @@ import com.hostly.sample.screens.PlanDinnerScreen
 @Composable
 fun SampleApp(
   onSave: (PlanDinnerResult) -> Unit,
-  onCancel: () -> Unit,
   onThemeChange: (isDark: Boolean) -> Unit = {},
 ) {
   val systemIsDark = isSystemInDarkTheme()
@@ -35,6 +36,9 @@ fun SampleApp(
   var usePoster by rememberSaveable {
     mutableStateOf(false)
   }
+  var draft by rememberSaveable {
+    mutableIntStateOf(0)
+  }
   val stylesheet = remember(isDark, usePoster) {
     if (usePoster) posterStylesheet(isDark) else originalStylesheet(isDark)
   }
@@ -43,14 +47,17 @@ fun SampleApp(
   }
 
   AppTheme(stylesheet = stylesheet) {
-    PlanDinnerScreen(
-      isDark = isDark,
-      onDarkChange = { isDark = it },
-      usePoster = usePoster,
-      onPosterChange = { usePoster = it },
-      onSave = onSave,
-      onCancel = onCancel,
-    )
+    // There's no screen to go back to, so cancelling starts a new, empty dinner.
+    key(draft) {
+      PlanDinnerScreen(
+        isDark = isDark,
+        onDarkChange = { isDark = it },
+        usePoster = usePoster,
+        onPosterChange = { usePoster = it },
+        onSave = onSave,
+        onCancel = { draft++ },
+      )
+    }
   }
 }
 
