@@ -1,10 +1,12 @@
 package com.hostly.sample.designsystem
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toPixelMap
@@ -15,8 +17,8 @@ import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.runComposeUiTest
 import androidx.compose.ui.unit.dp
+import com.hostly.sample.designsystem.animation.animateColor
 import com.hostly.sample.designsystem.components.Label
-import com.hostly.sample.designsystem.components.Screen
 import com.hostly.sample.designsystem.theme.AppTheme
 import com.hostly.sample.designsystem.tokens.ColorTokens
 import com.hostly.sample.designsystem.tokens.DarkColors
@@ -37,10 +39,14 @@ class ThemeChangeTest {
     var colors by mutableStateOf<ColorTokens>(light)
     setContent {
       AppTheme(colors = colors) {
-        Screen(
+        val background = animateColor(AppTheme.stylesheet.colors.surfaceBackground)
+        Box(
           modifier = Modifier
             .size(100.dp)
-            .testTag(ScreenTag),
+            .testTag(ScreenTag)
+            .drawBehind {
+              drawRect(background.value)
+            },
         ) {
           Label(text = "███")
         }
